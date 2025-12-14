@@ -1,0 +1,156 @@
+[gd_scene load_steps=3 format=3 uid="uid://bj0bffejd32he"]
+
+[ext_resource type="Script" uid="uid://do0sh7l4e4o70" path="res://Scenes/Menu/OptionsMenu/options.gd" id="1_2pu63"]
+[ext_resource type="Theme" uid="uid://cx4gepv515cl8" path="res://Resources/Themes/options_main_menu.tres" id="1_baf6v"]
+
+[node name="Options" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_baf6v")
+script = ExtResource("1_2pu63")
+
+[node name="LayoutMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="ColorRect" type="ColorRect" parent="LayoutMargin"]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.2627451, 0.2627451, 0.2627451, 0.1254902)
+
+[node name="Layout" type="HBoxContainer" parent="LayoutMargin"]
+layout_mode = 2
+
+[node name="Buttons" type="Control" parent="LayoutMargin/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="VBox" type="VBoxContainer" parent="LayoutMargin/Layout/Buttons"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Screen" type="Button" parent="LayoutMargin/Layout/Buttons/VBox"]
+layout_mode = 2
+text = "Display"
+flat = true
+
+[node name="Graphics" type="Button" parent="LayoutMargin/Layout/Buttons/VBox"]
+layout_mode = 2
+text = "Graphics"
+flat = true
+
+[node name="Audio" type="Button" parent="LayoutMargin/Layout/Buttons/VBox"]
+layout_mode = 2
+text = "Auido"
+flat = true
+
+[node name="Filler" type="Control" parent="LayoutMargin/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="Options" type="Control" parent="LayoutMargin/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 10.0
+
+[node name="ContentMargin" type="MarginContainer" parent="LayoutMargin/Layout/Options"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Scroll" type="ScrollContainer" parent="LayoutMargin/Layout/Options/ContentMargin"]
+layout_mode = 2
+
+[node name="OptionTabs" type="TabContainer" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+current_tab = 2
+clip_tabs = false
+tabs_visible = false
+deselect_enabled = true
+
+[node name="Screen" type="Control" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Screen"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="CheckButton" type="CheckButton" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Screen/VBoxContainer"]
+layout_mode = 2
+text = "Fullscreen"
+flat = true
+
+[node name="Graphics" type="Control" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Graphics"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Label" type="Label" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Graphics/VBoxContainer"]
+layout_mode = 2
+text = "IDK something"
+
+[node name="Audio" type="Control" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs"]
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Audio"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Master" type="VBoxContainer" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Audio/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Label" type="Label" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Audio/VBoxContainer/Master"]
+layout_mode = 2
+text = "Master"
+
+[node name="HSlider" type="HSlider" parent="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Audio/VBoxContainer/Master"]
+layout_mode = 2
+min_value = -1.0
+max_value = 0.0
+step = 0.01
+
+[node name="Filler2" type="Control" parent="LayoutMargin/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="LayoutMargin/Layout/Buttons/VBox/Screen" to="." method="_toggle_screen_window"]
+[connection signal="pressed" from="LayoutMargin/Layout/Buttons/VBox/Graphics" to="." method="_toggle_graphics_window"]
+[connection signal="pressed" from="LayoutMargin/Layout/Buttons/VBox/Audio" to="." method="_toggle_audio_window"]
+[connection signal="pressed" from="LayoutMargin/Layout/Options/ContentMargin/Scroll/OptionTabs/Screen/VBoxContainer/CheckButton" to="." method="_toggle_fullscreen"]
