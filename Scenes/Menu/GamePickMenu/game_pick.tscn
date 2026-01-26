@@ -1,0 +1,72 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5u4pxxodx0ep"]
+
+[ext_resource type="Script" uid="uid://dfehj5tlyk40d" path="res://Scenes/Menu/GamePickMenu/game_pick.gd" id="1_0pi4y"]
+
+[node name="GamePick" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0pi4y")
+
+[node name="LayoutMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="ColorRect" type="ColorRect" parent="LayoutMargin"]
+layout_mode = 2
+color = Color(0.2627451, 0.2627451, 0.2627451, 0.1254902)
+
+[node name="Layout" type="HBoxContainer" parent="LayoutMargin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Buttons" type="Control" parent="LayoutMargin/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="ButtonsBox" type="VBoxContainer" parent="LayoutMargin/Layout/Buttons"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Test" type="Button" parent="LayoutMargin/Layout/Buttons/ButtonsBox"]
+layout_mode = 2
+text = "Test"
+flat = true
+alignment = 0
+
+[node name="Endless" type="Button" parent="LayoutMargin/Layout/Buttons/ButtonsBox"]
+layout_mode = 2
+disabled = true
+text = "Endless"
+flat = true
+alignment = 0
+
+[node name="Trial" type="Button" parent="LayoutMargin/Layout/Buttons/ButtonsBox"]
+layout_mode = 2
+disabled = true
+text = "Trial
+"
+flat = true
+alignment = 0
+
+[node name="ExtraPanel" type="Control" parent="LayoutMargin/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 10.0
+
+[connection signal="pressed" from="LayoutMargin/Layout/Buttons/ButtonsBox/Test" to="." method="_start_test"]

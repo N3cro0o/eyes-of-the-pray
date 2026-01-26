@@ -13,7 +13,7 @@ config_version=5
 config/name="Eyes of the Pray"
 run/main_scene="uid://cwv5uohxaco6q"
 config/features=PackedStringArray("4.5", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://Sprites/icon.svg"
 
 [autoload]
 
@@ -33,7 +33,26 @@ project/assembly_name="Eyes of the Pray"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/project_time_tracker/plugin.cfg")
+enabled=PackedStringArray("res://addons/project-time-tracker/plugin.cfg")
+
+[input]
+
+debug_k={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":true,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":75,"key_label":0,"unicode":107,"location":0,"echo":false,"script":null)
+]
+}
+
+[layer_names]
+
+2d_physics/layer_2="Shadow"
+2d_physics/layer_3="Pray"
+
+[project_time_traker]
+
+sections/show_sections=true
+sections/show_graphs=true
+afk/afk_timer=300
 
 [rendering]
 

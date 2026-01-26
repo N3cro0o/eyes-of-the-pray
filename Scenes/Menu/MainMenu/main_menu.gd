@@ -4,13 +4,16 @@ class_name MainMenu extends Control
 
 @onready var subwindows_tab: TabContainer = $Margin/Split/Right/Subwindows
 @onready var options_subwindow: OptionsMenu = $Margin/Split/Right/Subwindows/Options
+@onready var game_pick_subwindow: Control = $Margin/Split/Right/Subwindows/GamePick
 
 #endregion
 
 #region Buttons
 
 func _start_game_press():
-	print("Start game press")
+	_toggle_game_pick()
+	#if !GM._change_scene(1):
+		#print("error")
 
 func _options_press():
 	_toggle_options()
@@ -30,8 +33,11 @@ func _toggle_options():
 func _toggle_credits():
 	_toggle_to_window_index(1)
 
+func _toggle_game_pick():
+	_toggle_to_window_index(2)
+
 func _toggle_to_window_index(id: int):
-	if subwindows_tab.current_tab !=id:
+	if subwindows_tab.current_tab != id:
 		subwindows_tab.current_tab = id
 	else:
 		subwindows_tab.current_tab = -1

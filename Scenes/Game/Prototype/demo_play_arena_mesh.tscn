@@ -1,0 +1,311 @@
+[gd_scene load_steps=25 format=3 uid="uid://brvhoar0ks0rv"]
+
+[ext_resource type="Script" uid="uid://8m7w6lqdqe8t" path="res://Scenes/Game/Prototype/game_arena.gd" id="1_ycajj"]
+[ext_resource type="Shader" uid="uid://oopf0rc5550s" path="res://Resources/Shaders/group_darkness_shader.gdshader" id="2_70ur3"]
+[ext_resource type="Texture2D" uid="uid://ccvi38bxrtha8" path="res://Sprites/icon.svg" id="3_fq2rb"]
+[ext_resource type="Script" uid="uid://bgxcp22i57ee4" path="res://Scenes/Game/Prototype/pray.gd" id="4_8lfn6"]
+[ext_resource type="Script" uid="uid://cfqwdye6tplvk" path="res://Scenes/Game/Prototype/killa.gd" id="5_ff36o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8hvhk"]
+shader = ExtResource("2_70ur3")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7at8d"]
+radius = 19.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j8soe"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8hvhk"]
+radius = 35.0
+
+[sub_resource type="Gradient" id="Gradient_8hvhk"]
+offsets = PackedFloat32Array(0.11969112, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_ok8uc"]
+offsets = PackedFloat32Array(0.43243244, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.23529412)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pvqli"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8hvhk"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ok8uc"]
+normal = Vector2(-1, 0)
+distance = -1280.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vt8g3"]
+normal = Vector2(0, 1)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_j8soe"]
+vertices = PackedVector2Array(667, 554, 1048, 554, 1250, 740, 672.75, 740, 667, 669.75, 1250, 30.96875, 1048, 473, 30, 481, 30, 30.023438, 351, 30.273438, 164.5, 481, 351, 481, 218, 481, 218, 583, 164.5, 583, 667, 473, 667, 418.5, 1048, 418.5, 1048, 337.5, 667, 337.5, 667, 285.5, 1048, 285.5, 1048, 204.5, 667, 204.5, 667, 151.25, 1048, 151.25, 1048, 70.25, 431, 30.328125, 587, 70.25, 431, 583, 587, 669.75, 672.75, 778, 602.1328, 778, 602.1328, 740, 30, 740, 30, 583)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 2, 1, 6), PackedInt32Array(7, 8, 9, 10), PackedInt32Array(9, 11, 12), PackedInt32Array(10, 9, 12), PackedInt32Array(10, 12, 13, 14), PackedInt32Array(6, 15, 16, 17), PackedInt32Array(5, 6, 17), PackedInt32Array(5, 17, 18), PackedInt32Array(18, 19, 20, 21), PackedInt32Array(5, 18, 21), PackedInt32Array(5, 21, 22), PackedInt32Array(22, 23, 24, 25), PackedInt32Array(5, 22, 25), PackedInt32Array(5, 25, 26), PackedInt32Array(27, 5, 26, 28), PackedInt32Array(29, 27, 28, 30), PackedInt32Array(3, 31, 32, 33, 4), PackedInt32Array(30, 4, 33, 34), PackedInt32Array(29, 30, 34, 13), PackedInt32Array(14, 13, 34), PackedInt32Array(14, 34, 35)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 770, 572.1315, 770, 572, 808, 703, 808, 703, 770, 1280, 770, 1280, 1)])
+parsed_collision_mask = 4294967293
+agent_radius = 30.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hvhk"]
+size = Vector2(20, 539.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vt8g3"]
+size = Vector2(401, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stiwg"]
+size = Vector2(153, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ok8uc"]
+size = Vector2(662.25, 20)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_8hvhk"]
+vertices = PackedVector2Array(1154.3984, 934, 1250.3984, 954, 1169.3984, 954, 631, 1054, 776.39844, 1124, 380, 1124, 530, 1054, 776.39844, 854, 631, 951, 380, 846, 530, 951, 1250.0703, 820, 1154.3984, 854, 673, 820, 1250.8672, 1144, 1250.9219, 1168.0391, 581.9375, 1169.0938, 859.39844, 1144, 56.5, 1095.5, 300, 1095.5, 300, 1124, 856.39844, 934, 894.39844, 934, 894.39844, 1024, 1169.3984, 1064, 1129.3984, 1064, 1129.3984, 954, 974.39844, 934, 1049.3984, 954, 974.39844, 1024, 1049.3984, 1044, 859.39844, 1044, 274.25, 899.5, 30, 899.5, 30, 820, 602, 820, 602, 779, 673, 779, 300, 846, 300, 1014.5, 274.25, 980.5, 56.5, 1014.5, 30, 980.5, 30, 1169.9531, 856.39844, 1124)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5), PackedInt32Array(6, 3, 5), PackedInt32Array(7, 4, 3), PackedInt32Array(7, 3, 8), PackedInt32Array(6, 5, 9), PackedInt32Array(10, 6, 9), PackedInt32Array(11, 1, 0), PackedInt32Array(11, 0, 12), PackedInt32Array(13, 11, 12), PackedInt32Array(13, 12, 7), PackedInt32Array(13, 7, 8), PackedInt32Array(14, 15, 16), PackedInt32Array(17, 14, 16), PackedInt32Array(18, 19, 20), PackedInt32Array(21, 22, 23), PackedInt32Array(2, 24, 25), PackedInt32Array(2, 25, 26), PackedInt32Array(0, 2, 26), PackedInt32Array(27, 0, 26), PackedInt32Array(27, 26, 28), PackedInt32Array(29, 27, 28), PackedInt32Array(29, 28, 30), PackedInt32Array(29, 30, 31), PackedInt32Array(23, 29, 31), PackedInt32Array(32, 33, 34), PackedInt32Array(35, 36, 37), PackedInt32Array(35, 37, 13), PackedInt32Array(35, 13, 8), PackedInt32Array(35, 8, 10), PackedInt32Array(35, 10, 9), PackedInt32Array(34, 35, 9), PackedInt32Array(34, 9, 38), PackedInt32Array(32, 34, 38), PackedInt32Array(32, 38, 39), PackedInt32Array(40, 32, 39), PackedInt32Array(40, 39, 41), PackedInt32Array(42, 40, 41), PackedInt32Array(43, 42, 41), PackedInt32Array(43, 41, 18), PackedInt32Array(16, 43, 18), PackedInt32Array(16, 18, 20), PackedInt32Array(16, 20, 5), PackedInt32Array(16, 5, 4), PackedInt32Array(17, 16, 4), PackedInt32Array(17, 4, 44), PackedInt32Array(31, 17, 44), PackedInt32Array(31, 44, 21), PackedInt32Array(31, 21, 23)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 1200, 581.9955, 1199.0913, 1281, 1198, 1280, 790, 703, 790, 703, 749, 572, 749, 572, 790, 0, 790)])
+sample_partition_type = 1
+parsed_collision_mask = 4294967293
+agent_radius = 30.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scrvw"]
+size = Vector2(258.5, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ykbtv"]
+size = Vector2(20, 218)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ok8uc"]
+radius = 20.0
+
+[node name="DemoPlayArenaMesh" type="Node2D" node_paths=PackedStringArray("darkness", "darkness_cameras", "killer", "pray", "camera", "move_line", "move_line_upper")]
+script = ExtResource("1_ycajj")
+darkness = NodePath("CanvasGroup/Darkness")
+darkness_cameras = [NodePath("CanvasGroup/Camera"), NodePath("CanvasGroup/Camera2"), NodePath("CanvasGroup/Camera3")]
+killer = NodePath("Killa")
+pray = NodePath("Player")
+camera = NodePath("Killa/Camera2D")
+move_line = NodePath("MoveLine")
+move_line_upper = NodePath("MoveLineUpper")
+polygon_size1 = 375
+polygon_count1 = 350
+
+[node name="CanvasGroup" type="CanvasGroup" parent="."]
+material = SubResource("ShaderMaterial_8hvhk")
+fit_margin = 418.0
+
+[node name="Filtr" type="Sprite2D" parent="CanvasGroup"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(941, 660.00006)
+scale = Vector2(35.000004, 23.132813)
+texture = ExtResource("3_fq2rb")
+
+[node name="Darkness" type="Polygon2D" parent="CanvasGroup"]
+invert_border = 10000.0
+
+[node name="Camera" type="Polygon2D" parent="CanvasGroup"]
+position = Vector2(31, 219)
+
+[node name="Camera2" type="Polygon2D" parent="CanvasGroup"]
+position = Vector2(350.265, 1000.925)
+
+[node name="Camera3" type="Polygon2D" parent="CanvasGroup"]
+position = Vector2(945, 905)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(634, 752)
+collision_layer = 5
+motion_mode = 1
+platform_on_leave = 1
+script = ExtResource("4_8lfn6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_7at8d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+visible = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_fq2rb")
+
+[node name="Killa" type="CharacterBody2D" parent="."]
+position = Vector2(697, 446)
+script = ExtResource("5_ff36o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killa"]
+shape = SubResource("CircleShape2D_j8soe")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Killa"]
+simplify_path = true
+debug_enabled = true
+
+[node name="NavTimer" type="Timer" parent="Killa"]
+wait_time = 0.5
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="Killa"]
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+drag_left_margin = 0.75
+drag_top_margin = 0.75
+drag_right_margin = 0.75
+drag_bottom_margin = 0.75
+editor_draw_drag_margin = true
+
+[node name="Control" type="Control" parent="Killa/Camera2D"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Label" type="Label" parent="Killa/Camera2D/Control"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 23.0
+text = "asd"
+
+[node name="KillZone 3" type="Area2D" parent="Killa"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killa/KillZone 3"]
+shape = SubResource("CircleShape2D_8hvhk")
+
+[node name="MoveLine" type="Line2D" parent="."]
+z_index = -1
+width = 3.0
+gradient = SubResource("Gradient_8hvhk")
+joint_mode = 2
+
+[node name="MoveLineUpper" type="Line2D" parent="."]
+z_index = 1
+width = 3.0
+gradient = SubResource("Gradient_ok8uc")
+joint_mode = 2
+
+[node name="Room1" type="NavigationLink2D" parent="."]
+position = Vector2(-17, 4)
+start_position = Vector2(1062, 60)
+end_position = Vector2(1062, 162)
+
+[node name="Room2" type="NavigationLink2D" parent="."]
+position = Vector2(-17, 4)
+start_position = Vector2(1062, 195)
+end_position = Vector2(1062, 289)
+
+[node name="Room3" type="NavigationLink2D" parent="."]
+position = Vector2(-17, 4)
+start_position = Vector2(1063, 323)
+end_position = Vector2(1063, 421)
+
+[node name="PassageOutside" type="NavigationLink2D" parent="."]
+visible = false
+position = Vector2(-404, 535)
+enabled = false
+start_position = Vector2(1042, 236.155)
+end_position = Vector2(1042, 251.845)
+
+[node name="PassageOutside2" type="NavigationLink2D" parent="."]
+visible = false
+position = Vector2(-426, 535)
+enabled = false
+start_position = Vector2(1042, 236.155)
+end_position = Vector2(1042, 251.845)
+
+[node name="PassageOutside3" type="NavigationLink2D" parent="."]
+visible = false
+position = Vector2(-382, 535)
+enabled = false
+start_position = Vector2(1042, 236.155)
+end_position = Vector2(1042, 251.845)
+
+[node name="Border" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Border"]
+shape = SubResource("WorldBoundaryShape2D_pvqli")
+
+[node name="Down" type="CollisionShape2D" parent="Border"]
+position = Vector2(0, 1201)
+shape = SubResource("WorldBoundaryShape2D_8hvhk")
+
+[node name="Right" type="CollisionShape2D" parent="Border"]
+shape = SubResource("WorldBoundaryShape2D_ok8uc")
+
+[node name="Up" type="CollisionShape2D" parent="Border"]
+shape = SubResource("WorldBoundaryShape2D_vt8g3")
+
+[node name="MainCell" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_j8soe")
+
+[node name="Body" type="StaticBody2D" parent="MainCell"]
+position = Vector2(400, 304)
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(-9, -20.75)
+shape = SubResource("RectangleShape2D_8hvhk")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(227, 66)
+shape = SubResource("RectangleShape2D_8hvhk")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(417.5, 209.5)
+shape = SubResource("RectangleShape2D_vt8g3")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(417.5, 74)
+shape = SubResource("RectangleShape2D_vt8g3")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(417.5, -59)
+shape = SubResource("RectangleShape2D_vt8g3")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(417.5, -193.25)
+shape = SubResource("RectangleShape2D_vt8g3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(-75.5, 228)
+shape = SubResource("RectangleShape2D_stiwg")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(-342, 228)
+shape = SubResource("RectangleShape2D_stiwg")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(-159, 476)
+shape = SubResource("RectangleShape2D_ok8uc")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="MainCell/Body"]
+position = Vector2(633.875, 476)
+shape = SubResource("RectangleShape2D_ok8uc")
+
+[node name="Outside" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_8hvhk")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Outside"]
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="Outside/StaticBody2D"]
+position = Vector2(215.75, 1055)
+shape = SubResource("RectangleShape2D_scrvw")
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="Outside/StaticBody2D"]
+position = Vector2(115, 940)
+shape = SubResource("RectangleShape2D_scrvw")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="Outside/StaticBody2D"]
+position = Vector2(340, 985)
+shape = SubResource("RectangleShape2D_ykbtv")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Outside/StaticBody2D"]
+position = Vector2(-55.599976, -6)
+polygon = PackedVector2Array(862, 890, 862, 1100, 882, 1100, 882, 910, 980, 910, 980, 1000, 1000, 1000, 1000, 910, 1180, 910, 1180, 890)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Outside/StaticBody2D"]
+position = Vector2(-0.5999756, -6)
+polygon = PackedVector2Array(890, 1120, 1280, 1120, 1280, 990, 1200, 990, 1200, 1100, 1100, 1100, 1100, 990, 1080, 990, 1080, 1080, 890, 1080)
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Outside/StaticBody2D"]
+position = Vector2(580, 1003)
+shape = SubResource("CircleShape2D_ok8uc")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="Outside"]
+vertices = PackedVector2Array(560, 1024, 560, 981, 601, 981, 601, 1024)
+affect_navigation_mesh = true
+
+[connection signal="timeout" from="Killa/NavTimer" to="Killa" method="_recalc_path"]
+[connection signal="body_entered" from="Killa/KillZone 3" to="." method="_pray_killzone_check"]

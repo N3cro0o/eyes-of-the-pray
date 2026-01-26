@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cwv5uohxaco6q"]
+[gd_scene load_steps=7 format=3 uid="uid://cwv5uohxaco6q"]
 
 [ext_resource type="Theme" uid="uid://dbco2eyibl02i" path="res://Resources/Themes/main_menu.tres" id="1_5uwy7"]
 [ext_resource type="Script" uid="uid://cxhu6q715rte0" path="res://Scenes/Menu/MainMenu/main_menu.gd" id="2_hxlng"]
 [ext_resource type="PackedScene" uid="uid://bj0bffejd32he" path="res://Scenes/Menu/OptionsMenu/options.tscn" id="3_f7irj"]
-[ext_resource type="Texture2D" uid="uid://ccvi38bxrtha8" path="res://icon.svg" id="3_xkesv"]
+[ext_resource type="Texture2D" uid="uid://ccvi38bxrtha8" path="res://Sprites/icon.svg" id="3_xkesv"]
 [ext_resource type="PackedScene" uid="uid://dyijob8jvhamj" path="res://Scenes/Menu/CreditsMenu/credits.tscn" id="5_8ymbg"]
+[ext_resource type="PackedScene" uid="uid://c5u4pxxodx0ep" path="res://Scenes/Menu/GamePickMenu/game_pick.tscn" id="6_jt5du"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -60,31 +61,35 @@ alignment = 1
 
 [node name="StartGame" type="Button" parent="Margin/Split/Left/LeftVBox/ButtonBox"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 5
 size_flags_vertical = 4
 text = "Start game"
 flat = true
+alignment = 0
 
 [node name="Options" type="Button" parent="Margin/Split/Left/LeftVBox/ButtonBox"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 5
 size_flags_vertical = 4
 text = "Options"
 flat = true
+alignment = 0
 
 [node name="Credits" type="Button" parent="Margin/Split/Left/LeftVBox/ButtonBox"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 5
 size_flags_vertical = 4
 text = "Credits"
 flat = true
+alignment = 0
 
 [node name="Quit" type="Button" parent="Margin/Split/Left/LeftVBox/ButtonBox"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 5
 size_flags_vertical = 4
 text = "Quit game"
 flat = true
+alignment = 0
 
 [node name="BG" type="ColorRect" parent="Margin/Split/Left"]
 layout_mode = 1
@@ -122,6 +127,11 @@ metadata/_tab_index = 0
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="GamePick" parent="Margin/Split/Right/Subwindows" instance=ExtResource("6_jt5du")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
 
 [node name="BGTexture" type="TextureRect" parent="."]
 z_index = -5
